@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarti Electric — Mul, Maharashtra</title>
+<meta name="description" content="Aarti Electric, Mul — wires, switches, MCBs, fans, motors, lighting and electrical repair. Opposite Nav Bharat School, Mul, Maharashtra 441224.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10151c;
+    --panel:#1a222c;
+    --panel-2:#212b37;
+    --amber:#f7b500;
+    --amber-dim:#a67b0f;
+    --copper:#b5652b;
+    --text:#eef1f5;
+    --muted:#93a0b2;
+    --line: rgba(238,241,245,0.12);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3, .display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; }
+  img{max-width:100%;display:block;}
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- circuit trace backdrop (signature) ---------- */
+  .trace-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.55;
+  }
+  .trace-layer svg{ width:100%; height:100%; }
+  .trace-path{
+    fill:none;
+    stroke:var(--line);
+    stroke-width:1.5;
+  }
+  .trace-path.live{
+    stroke:var(--amber);
+    stroke-dasharray:6 10;
+    stroke-dashoffset:0;
+    opacity:0.5;
+    animation:flow 3.2s linear infinite;
+  }
+  body.powered-off .trace-path.live{ animation-play-state:paused; opacity:0.08; }
+  @keyframes flow{ to{ stroke-dashoffset:-160; } }
+
+  .pulse-dot{
+    fill:var(--amber);
+    filter:drop-shadow(0 0 4px var(--amber));
+    offset-path: path('M 40 0 L 40 320 L 200 400 L 200 760 L 40 840 L 40 1400');
+    animation: run 7s linear infinite;
+  }
+  body.powered-off .pulse-dot{ animation-play-state:paused; opacity:0; }
+  @keyframes run{ 0%{ offset-distance:0%; } 100%{ offset-distance:100%; } }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .brand .bolt{ color:var(--amber); }
+  nav{ display:flex; gap:26px; }
+  nav a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:0.88rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+    transition:color .15s ease;
+  }
+  nav a:hover{ color:var(--text); }
+  @media (max-width:640px){ nav{ gap:16px; } nav a{ font-size:0.78rem; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    z-index:2;
+    padding:64px 0 70px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--amber);
+    text-transform:uppercase;
+    border:1px solid var(--amber-dim);
+    padding:6px 12px;
+    border-radius:2px;
+    margin-bottom:26px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px; height:6px;
+    background:var(--amber);
+    border-radius:50%;
+    box-shadow:0 0 6px var(--amber);
+  }
+  .hero h1{
+    font-size:clamp(2.8rem, 8vw, 5.4rem);
+    line-height:0.98;
+    font-weight:700;
+    color:var(--text);
+  }
+  .hero h1 span{ color:var(--amber); }
+  .hero .sub{
+    max-width:560px;
+    margin-top:22px;
+    font-size:1.08rem;
+    line-height:1.55;
+    color:var(--muted);
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:0.92rem;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{ background:var(--amber); color:#161005; }
+  .btn-primary:hover{ transform:translateY(-1px); }
+  .btn-ghost{ border-color:var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--amber-dim); }
+
+  /* power switch */
+  .switch-rig{
+    margin-top:56px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .switch-plate{
+    background:linear-gradient(180deg,#2a3543,#1c242e);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .switch-btn{
+    position:relative;
+    width:64px; height:34px;
+    background:#0c1116;
+    border:1px solid var(--line);
+    border-radius:20px;
+    cursor:pointer;
+    padding:0;
+  }
+  .switch-knob{
+    position:absolute;
+    top:3px; left:3px;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 10px rgba(247,181,0,0.7);
+    transition:left .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  body.powered-off .switch-knob{
+    left:33px;
+    background:#5a6472;
+    box-shadow:none;
+  }
+  .switch-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .switch-label b{ color:var(--text); }
+  .power-note{
+    font-size:0.86rem;
+    color:var(--muted);
+    max-width:280px;
+    font-style:italic;
+  }
+
+  /* dim overlay when off */
+  .power-curtain{
+    position:fixed; inset:0;
+    background:#05070a;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .5s ease;
+    z-index:1;
+  }
+  body.powered-off .power-curtain{ opacity:0.72; pointer-events:auto; }
+  .power-message{
+    position:fixed;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    text-align:center;
+    background:var(--panel);
+    border:1px solid var(--amber-dim);
+    padding:30px 34px;
+    border-radius:6px;
+    max-width:320px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  body.powered-off .power-message{ opacity:1; pointer-events:auto; }
+  .power-message p{ color:var(--muted); font-size:0.92rem; line-height:1.5; margin:10px 0 18px; }
+  .power-message .btn{ width:100%; justify-content:center; }
+
+  /* ---------- sections ---------- */
+  section{ position:relative; z-index:2; padding:64px 0; border-top:1px solid var(--line); }
+  .kicker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--copper);
+    margin-bottom:14px;
+  }
+  h2{ font-size:clamp(1.7rem,4vw,2.3rem); font-weight:700; }
+
+  /* about */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:48px;
+    margin-top:30px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ color:var(--muted); line-height:1.7; font-size:1rem; margin:0 0 16px; }
+  .owner-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+  }
+  .owner-card .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:block;
+  }
+  .owner-card h3{ font-size:1.3rem; margin-bottom:6px; }
+  .owner-card .role{ color:var(--muted); font-size:0.88rem; margin-bottom:18px; }
+  .owner-card ul{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .owner-card li{
+    font-size:0.88rem;
+    color:var(--text);
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .owner-card li::before{
+    content:'';
+    width:5px; height:5px;
+    background:var(--amber);
+    border-radius:50%;
+    flex-shrink:0;
+    transform:translateY(-3px);
+  }
+
+  /* products */
+  .grid-products{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .grid-products{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .grid-products{ grid-template-columns:1fr; } }
+  .product{
+    background:var(--bg);
+    padding:28px 24px;
+    transition:background .15s ease;
+  }
+  .product:hover{ background:var(--panel); }
+  .product svg{ width:30px; height:30px; margin-bottom:16px; stroke:var(--amber); }
+  .product h3{ font-size:1rem; margin-bottom:6px; }
+  .product p{ font-size:0.85rem; color:var(--muted); line-height:1.5; margin:0; }
+
+  /* location */
+  .loc-grid{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap:40px;
+    margin-top:30px;
+  }
+  @media (max-width:800px){ .loc-grid{ grid-template-columns:1fr; } }
+  .addr-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+  }
+  .addr-line{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.94rem;
+  }
+  .addr-line:last-child{ border-bottom:none; }
+  .addr-line .k{ color:var(--muted); min-width:90px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; font-family:'JetBrains Mono', monospace; padding-top:2px;}
+  .addr-line .v{ color:var(--text); font-weight:500; }
+  .map-frame{
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    min-height:280px;
+  }
+  .map-frame iframe{ width:100%; height:100%; min-height:280px; border:0; filter:grayscale(0.3) contrast(1.05); }
+
+  /* contact */
+  .contact-grid{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  @media (max-width:640px){ .contact-grid{ grid-template-columns:1fr; } }
+  .call-card{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-decoration:none;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .call-card:hover{ border-color:var(--amber-dim); transform:translateY(-2px); }
+  .call-card .num{ font-family:'JetBrains Mono', monospace; font-size:1.15rem; color:var(--text); font-weight:600; }
+  .call-card .lbl{ display:block; font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px; }
+  .call-card svg{ width:22px; height:22px; stroke:var(--amber); flex-shrink:0; }
+
+  footer{
+    position:relative; z-index:2;
+    border-top:1px solid var(--line);
+    padding:34px 0 40px;
+  }
+  .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .foot-grid .brand{ margin-bottom:8px; }
+  footer .addr{ color:var(--muted); font-size:0.85rem; line-height:1.6; }
+  footer .rights{ color:var(--muted); font-size:0.78rem; font-family:'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<div class="trace-layer" aria-hidden="true">
+  <svg viewBox="0 0 240 1400" preserveAspectRatio="none">
+    <path class="trace-path" d="M 40 0 L 40 320 L 200 400 L 200 760 L 40 840 L 40 1400" />
+    <path class="trace-path live" d="M 40 0 L 40 320 L 200 400 L 200 760 L 40 840 L 40 1400" />
+    <circle class="pulse-dot" r="3.5" />
+  </svg>
+</div>
+
+<div class="power-curtain" aria-hidden="true"></div>
+<div class="power-message" role="status">
+  <span class="kicker" style="margin-bottom:2px;">Power's out</span>
+  <p>Even we go dark sometimes. Good thing you know an electrician.</p>
+  <button class="btn btn-primary" onclick="setPower(true)">Switch it back on</button>
+</div>
+
+<header>
+  <div class="brand"><span class="bolt">&#9889;</span> AARTI ELECTRIC</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="border-top:none; padding-top:20px;">
+    <span class="eyebrow">Electrical Supplies &amp; Service · Mul, Maharashtra</span>
+    <h1>Everything that<br>runs on <span>current</span>,<br>we've got it.</h1>
+    <p class="sub">Wires, switches, MCBs, fans, motors and repair — Aarti Electric is Mul's shop for the parts and the know-how, right opposite Nav Bharat School.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:9765655773">Call the shop</a>
+      <a class="btn btn-ghost" href="#location">Get directions</a>
+    </div>
+
+    <div class="switch-rig">
+      <div class="switch-plate">
+        <button class="switch-btn" id="powerSwitch" role="switch" aria-checked="true" aria-label="Toggle shop power" onclick="togglePower()">
+          <span class="switch-knob"></span>
+        </button>
+        <span class="switch-label">Shop status: <b id="powerText">ON</b></span>
+      </div>
+      <span class="power-note">Go on, flip it. See what happens when the power's out.</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <span class="kicker">01 — Who's behind the counter</span>
+    <h2>Run by someone who knows<br>every wire in Mul.</h2>
+    <div class="about-grid">
+      <div>
+        <p>Aarti Electric is a local electrical shop in Mul, stocked for the job that's actually in front of you — whether that's one new switch for the kitchen or a full board upgrade for a shop.</p>
+        <p>Walk in with a problem, not just a part number. If it's electrical, chances are it's sorted here.</p>
+      </div>
+      <div class="owner-card">
+        <span class="tag">Proprietor</span>
+        <h3>Sagar Ram Maidasani</h3>
+        <div class="role">Owner, Aarti Electric</div>
+        <ul>
+          <li>Opposite Nav Bharat School, Mul</li>
+          <li>Maharashtra — 441224</li>
+          <li>Reachable directly on either shop number</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <span class="kicker">02 — On the shelves</span>
+    <h2>Stocked for the whole circuit.</h2>
+    <div class="grid-products">
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6 6 9 0s6-6 9 0"/></svg>
+        <h3>Wires &amp; Cables</h3>
+        <p>House wiring, armoured cable, flexible cord — by the metre or the coil.</p>
+      </div>
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+        <h3>Switches &amp; Sockets</h3>
+        <p>Modular plates, sockets, holders and everything that clicks into a board.</p>
+      </div>
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <h3>MCBs &amp; Distribution Boards</h3>
+        <p>Breakers and DBs sized right, with fitting advice included.</p>
+      </div>
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg>
+        <h3>Fans &amp; Lighting</h3>
+        <p>Ceiling and table fans, LED fittings and bulbs for home or shop.</p>
+      </div>
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5V3M12 21v-2M19 12h2M3 12h2"/></svg>
+        <h3>Motors &amp; Pumps</h3>
+        <p>Water pump motors and spares for the jobs that need real power.</p>
+      </div>
+
+      <div class="product">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l-8 8M9 4l3 3-6 6-3-3zM15 10l3 3-6 6-3-3z"/></svg>
+        <h3>Wiring &amp; Repair Service</h3>
+        <p>Fault-finding, rewiring and fittings — done at your place if needed.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="location">
+    <span class="kicker">03 — Find the shop</span>
+    <h2>Opposite Nav Bharat School.<br>Hard to miss once you're on the road.</h2>
+    <div class="loc-grid">
+      <div class="addr-card">
+        <div class="addr-line"><span class="k">Shop</span><span class="v">Aarti Electric</span></div>
+        <div class="addr-line"><span class="k">Landmark</span><span class="v">Opposite Nav Bharat School</span></div>
+        <div class="addr-line"><span class="k">Town</span><span class="v">Mul</span></div>
+        <div class="addr-line"><span class="k">State</span><span class="v">Maharashtra</span></div>
+        <div class="addr-line"><span class="k">Pin code</span><span class="v mono">441224</span></div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=Nav+Bharat+School,+Mul,+Maharashtra+441224&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map showing Aarti Electric location opposite Nav Bharat School, Mul">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <span class="kicker">04 — Ring the shop</span>
+    <h2>Two lines. Either one gets an answer.</h2>
+    <div class="contact-grid">
+      <a class="call-card" href="tel:9765655773">
+        <div><span class="lbl">Line 1</span><span class="num">97656 55773</span></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <a class="call-card" href="tel:9518324244">
+        <div><span class="lbl">Line 2</span><span class="num">95183 24244</span></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand"><span class="bolt">&#9889;</span> AARTI ELECTRIC</div>
+      <div class="addr">Opposite Nav Bharat School, Mul, Maharashtra — 441224<br>Owned &amp; operated by Sagar Ram Maidasani</div>
+    </div>
+    <div class="rights">97656 55773 · 95183 24244</div>
+  </div>
+</footer>
+
+<script>
+  function setPower(on){
+    document.body.classList.toggle('powered-off', !on);
+    document.getElementById('powerSwitch').setAttribute('aria-checked', on ? 'true' : 'false');
+    document.getElementById('powerText').textContent = on ? 'ON' : 'OFF';
+  }
+  function togglePower(){
+    setPower(document.body.classList.contains('powered-off'));
+  }
+</script>
+
+</body>
+</html>
